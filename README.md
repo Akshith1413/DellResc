@@ -6,6 +6,8 @@ A WhatsApp-style agent that rescues failed deliveries. It talks to the customer 
 
 Built for the India AI Open, Round 2, FDE Build: "Dellivery NDR Rescue".
 
+**Live:** https://pakka-34dj.onrender.com (a free host: after 15 quiet minutes the first visit takes about a minute). The desk needs a password.
+
 ## See it work
 
 1. Open **Lab** and start a conversation.

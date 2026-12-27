@@ -13,7 +13,7 @@ What was planned, what was done, and the evidence. IDs match [IMPLEMENTATION_PLA
 | B2 | TMS client and write ledger | Done | Fault, crash, race and property tests pass |
 | B3 | Reader, policy, conversation, safety | Done | 300/300 samples, opt-out 15/15, leak test passes. The model path is tested with a stand-in only |
 | B4 | Evaluation hooks, write-back, timeline | Done | 11/11 against the real sandbox, twice, in four languages |
-| B5 | First deployment | **Blocked** | Needs a host account. Production mode checked locally from a clean install; CI builds the Docker image |
+| B5 | First deployment | Done | https://pakka-34dj.onrender.com, on Render's free plan. Live check through the hooks: 11/11 |
 | B6 | Ingest, reminders, quiet hours | Done | Polling read all sandbox NDRs and contacted customers; reminder then handover checked in the lab; webhook accepted live, but not triggered by the TMS itself |
 | B7 | Ops console | Done | Takeover, reply guard and desk booking run against the sandbox; screens checked at desktop and phone width |
 | B8 | Lab, replay, fault switch, brand settings | Done | Lost-reply demo run live in the browser: outlined, hatched, stamped, one booking |
@@ -57,7 +57,7 @@ What was planned, what was done, and the evidence. IDs match [IMPLEMENTATION_PLA
 | 2026-12-27 | Replies come from templates; the model only reads | No improvised promises |
 | 2026-12-27 | No delivery-probability engine | No outcome data in the pack |
 | 2026-12-27 | Postgres jobs table, no Redis | Less to run and break |
-| 2026-12-27 | Deploy before building the console | Automated tests depend on the hooks. **Not kept:** no host account yet |
+| 2026-12-27 | Deploy before building the console | Automated tests depend on the hooks. **Not kept:** deployed last, once there was a host account |
 
 ## Changes from the plan
 
@@ -98,7 +98,7 @@ What was planned, what was done, and the evidence. IDs match [IMPLEMENTATION_PLA
 
 ## Waiting for you
 
-1. An always-on host with Postgres.
+1. Keeping the free host awake, and replacing its database before it expires 30 days after 2026-12-27.
 2. An Anthropic key in `.env`, to measure the model path.
 3. A native Hindi reader and a native Tamil reader for `app/speech.py`.
 4. Dellivery's cost per desk minute, if they will share it.

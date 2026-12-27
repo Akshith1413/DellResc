@@ -47,7 +47,7 @@ Address-heavy messages were played with the model switched on and every outgoing
 
 ## Speed
 
-Most live replies took 0.2 seconds. The slowest took 43 seconds in the first live run, waiting for the TMS limit of 30 requests a minute. In the second run the slowest took 3.2 seconds.
+Most live replies took 0.2 seconds. The slowest took 43 seconds in the first live run, waiting for the TMS limit of 30 requests a minute. In the second run the slowest took 3.2 seconds. Against the deployed site (2026-12-27, free plan) all 11 passed; seven conversations never waited more than 6 seconds for a reply, one waited 15 and three waited 36.
 
 ## Cost
 
