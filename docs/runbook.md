@@ -10,6 +10,8 @@ docker run -p 8000:8000 --env-file .env pakka
 ```
 
 On Render, `render.yaml` sets this up: **New > Blueprint**, pick the repo, then enter `TMS_API_KEY` and `CONSOLE_PASSWORD`.
+The file uses free plans, which are for demos only: the app sleeps after 15 idle minutes, so reminders stop, and the database expires after 30 days.
+For real use, change both `plan` lines as the comments in the file say.
 A static host such as Vercel is not enough on its own, because it does not run the API.
 
 | Setting | Needed | Meaning |

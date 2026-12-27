@@ -5,8 +5,7 @@ services:
     name: pakka
     runtime: docker
     region: singapore
-    plan: starter  # "free" sleeps after 15 idle minutes, and reminders stop with it
-    numInstances: 1
+    plan: free  # sleeps after 15 idle minutes, and reminders stop with it; "starter" stays awake
     healthCheckPath: /healthz
     autoDeployTrigger: checksPass
     envVars:
@@ -26,6 +25,5 @@ services:
 databases:
   - name: pakka-db
     region: singapore
-    plan: 0.1c-256mb
-    diskSizeGB: 1
+    plan: free  # expires 30 days after it is created; "0.1c-256mb" does not
     ipAllowList: []  # reachable only from inside Render
