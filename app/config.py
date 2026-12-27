@@ -10,8 +10,9 @@ def _load_dotenv() -> None:
         return
     for line in path.read_text().splitlines():
         key, sep, value = line.strip().partition("=")
-        if sep and not key.startswith("#"):
-            os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
+        value = value.strip().strip("\"'")
+        if sep and value and not key.startswith("#"):  # an empty line in .env means "not set"
+            os.environ.setdefault(key.strip(), value)
 
 
 _load_dotenv()

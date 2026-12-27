@@ -31,7 +31,7 @@ What was planned, what was done, and the evidence. IDs match [IMPLEMENTATION_PLA
 | M4 | Write-back and timeline | B2, B4 | Done |
 | M5 | Ops console | B7 | Done |
 | M6 | Safety | B3 | Done |
-| Hooks | Two evaluation endpoints, exact contract, env flag | B4, B5 | Done locally; public URL needs B5 |
+| Hooks | Two evaluation endpoints, exact contract, env flag | B4, B5 | Done, on the live site too |
 | G1 | Eval harness and cost per rescue | B3, B9 | Done, without AI cost or desk rate |
 | G2 | Brand config | B8 | Done |
 | Bonus | Pincode serviceability check | B3, B4 | Done |
