@@ -13,8 +13,8 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY app/ app/
 COPY sample_conversations.jsonl ./
 COPY --from=web /web/dist web/dist
-RUN useradd --system pakka
-USER pakka
+RUN useradd --system dellresc
+USER dellresc
 EXPOSE 8000
 # One worker process on purpose: the TMS request limiter lives in memory.
 CMD ["sh", "-c", ".venv/bin/uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --no-access-log"]

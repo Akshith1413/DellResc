@@ -36,14 +36,14 @@ export function Desk({ id, go }: { id: string; go: (path: string) => void }) {
         <ul>{data?.rows.map((r) => {
           const [tone, label] = status(r)
           return <li key={r.id}><button className={`ticket ${r.id === id ? 'on' : ''}`} onClick={() => go(`/desk/${r.id}`)}>
-            <span className="line"><b>{r.customer}</b><small>{ago(r.updated_at)}</small></span>
+            <span className="line"><b>{r.customer}</b><small title="Last activity">{ago(r.updated_at)}</small></span>
             <span className="line"><span>{r.brand}, {r.city}</span><span className={`tag ${tone}`}>{label}</span></span>
             <span className="snippet">{r.owner === 'human' && r.why ? r.why : r.last?.text}</span>
           </button></li>
         })}</ul>
         {data && !data.rows.length && <p className="quiet pad">{view === 'all' && !Object.values(f).some(Boolean) ? 'No conversations yet. The agent contacts customers between 9 am and 9 pm. You can start one yourself in the Lab.' : 'Nothing matches. Clear a filter to see more.'}</p>}
       </section>
-      {id ? <Case key={id} id={id} onBack={() => go('/desk')} /> : <main className="empty"><h2>Pick a conversation</h2><p>Start with the ones that need a person. Second attempts are at the top, because the courier will not try a third time.</p></main>}
+      {id ? <Case key={id} id={id} onBack={() => go('/desk')} /> : <main className="empty"><h2>Pick a conversation</h2><p>Start with the ones that need a person. Second attempts are at the top, because the courier will not try a third time.</p><div className="row center"><button className="primary" onClick={() => go('/lab')}>Start a test conversation</button><button onClick={() => go('/board')}>See the results so far</button></div></main>}
     </div>
   )
 }

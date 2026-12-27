@@ -38,6 +38,8 @@ APP_SECRET = os.getenv("APP_SECRET", "")
 CONSOLE_PASSWORD = os.getenv("CONSOLE_PASSWORD", "")
 
 EVAL_HOOKS = flag("EVAL_HOOKS")
+# Lets anyone register or open the demo desk. For the public sandbox only, never with real customers.
+OPEN_SIGNUP = flag("OPEN_SIGNUP")
 RUN_WORKER = flag("RUN_WORKER", True)
 POLL_TMS = flag("POLL_TMS", True)
 # 0 means "contact everyone". A small number keeps a demo readable.

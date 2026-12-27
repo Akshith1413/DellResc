@@ -23,7 +23,7 @@ export function Stub({ action, payload, state, fresh }: { action: string; payloa
         <span>{describe(action, payload)}</span>
       </div>
       <div className="stub-tear">
-        {state === 'stamped' ? <span className={`stamp ${fresh ? 'land' : ''}`} aria-label="On record in the TMS">Pakka</span> : <small>{STATE_WORDS[state]}</small>}
+        {state === 'stamped' ? <span className={`stamp ${fresh ? 'land' : ''}`} aria-label="On record in the TMS">On record</span> : <small>{STATE_WORDS[state]}</small>}
       </div>
     </div>
   )

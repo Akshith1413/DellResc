@@ -1,10 +1,10 @@
-# Pakka: implementation plan
+# DellResc: implementation plan
 
 > **Status:** this is the plan as approved. What was built, what changed and why is in [BUILD_LOG.md](BUILD_LOG.md). The questions in section 10 are answered in [docs/tms-notes.md](docs/tms-notes.md).
 
 **Dellivery NDR Rescue, FDE Build round.** Plan v1, 27 December 2026. Status: waiting for approval, no code written.
 
-*Pakka* (पक्का) is what people in India say when something is settled for certain. The product is built around one rule: **the agent never tells a customer something is settled until the TMS has it on record.**
+The product is built around one rule: **the agent never tells a customer something is settled until the TMS has it on record.**
 
 Progress against this plan is tracked in [BUILD_LOG.md](BUILD_LOG.md), using the same item IDs.
 
@@ -14,7 +14,7 @@ Progress against this plan is tracked in [BUILD_LOG.md](BUILD_LOG.md), using the
 
 Most entries will connect an LLM to a chat window and a TMS. The likely weak point is the moment between "the customer agreed" and "the courier's system knows". The brief says the test TMS loses responses to writes that succeeded. Karan says a vendor's retry once put the same shipment in a courier's run twice. Ritu says someone's unauthorised 10% offer got Dellivery billed.
 
-These are all the same failure: **somebody said something that the system of record did not back up.** Pakka is designed so that cannot happen quietly.
+These are all the same failure: **somebody said something that the system of record did not back up.** DellResc is designed so that cannot happen quietly.
 
 - The model reads what customers write. It never writes to customers and never calls the TMS.
 - Ordinary code decides what is allowed.

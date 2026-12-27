@@ -5,8 +5,8 @@
 One container and one Postgres. The host must stay awake, or reminders stop. Run **one instance**.
 
 ```bash
-docker build -t pakka .
-docker run -p 8000:8000 --env-file .env pakka
+docker build -t dellresc .
+docker run -p 8000:8000 --env-file .env dellresc
 ```
 
 On Render, `render.yaml` sets this up: **New > Blueprint**, pick the repo, then enter `TMS_API_KEY` and `CONSOLE_PASSWORD`.
@@ -22,6 +22,7 @@ A static host such as Vercel is not enough on its own, because it does not run t
 | `CONSOLE_PASSWORD` | In public | Desk password |
 | `PUBLIC_URL` | In public | Turns on the two checks above and secure cookies. Not needed on Render, which supplies its own |
 | `EVAL_HOOKS` | For grading | `1` turns on the test hooks |
+| `OPEN_SIGNUP` | No | `1` lets anyone register or open the demo desk. **Leave it off with real customers** |
 | `ANTHROPIC_API_KEY` | No | Helps with unusual wording |
 | `MAX_ACTIVE_CONVERSATIONS` | No | Default 40. `0` contacts everyone |
 | `INR_PER_DESK_MINUTE` | No | Adds desk time to cost per rescue |

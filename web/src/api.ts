@@ -41,7 +41,7 @@ export async function call<T = any>(path: string, body?: unknown, method = body 
   }
   const data = await r.json().catch(() => ({}))
   if (!r.ok) {
-    if (r.status === 401 && path.startsWith('/console') && path !== '/console/login') window.dispatchEvent(new Event('signed-out'))
+    if (r.status === 401 && path.startsWith('/console') && !/login|register|demo/.test(path)) window.dispatchEvent(new Event('signed-out'))
     throw new ApiError(r.status, typeof data.detail === 'string' ? data.detail : 'That did not work. Try again.')
   }
   return data

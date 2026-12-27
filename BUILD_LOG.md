@@ -1,4 +1,4 @@
-# Pakka: build log
+# DellResc: build log
 
 What was planned, what was done, and the evidence. IDs match [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
@@ -70,6 +70,7 @@ What was planned, what was done, and the evidence. IDs match [IMPLEMENTATION_PLA
 | Click a confirmation to open its evidence | Evidence sits beside the conversation in the docket | One click less |
 | Autonomy: suggest, approve, automatic | By itself, after approval, never | "Suggest" and "approve" were the same thing to a user |
 | New brands start with approval | Automatic by default | The graders' tests need the agent to act. The runbook says to start real brands on approval |
+| One shared desk password | Accounts and a one-click demo, behind `OPEN_SIGNUP` | Judges could not get in without being told a password |
 | Tone variants for every reply | Formal versions of the three lines whose register differs | The rest is already neutral |
 | Hard cases run five times | Three times with random faults, plus fault-free runs | The reader has no randomness, so only the faults vary |
 
@@ -95,6 +96,12 @@ What was planned, what was done, and the evidence. IDs match [IMPLEMENTATION_PLA
   - On an empty database, eval threads raced to create the tables. The first CI run caught it.
   - Startup took 14 seconds of CPU because of one import. Now about 2.4.
 - Two of our own checks could never fail. Both were removed.
+
+### 2026-12-27: after the first deployment
+
+- Renamed the project from Pakka to DellResc. The Render address keeps the old name, because a new one would mean a second app.
+- Added a landing page with a playable example, accounts with a one-click demo, and a guided tour in the Lab.
+- The stamp on a ticket now reads "On record" instead of "Pakka".
 
 ## Waiting for you
 

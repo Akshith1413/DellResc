@@ -8,8 +8,8 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from app import clients, config
-from app.db import LlmCall
+from app import clients, config, db
+from app.db import DeskUser, LlmCall
 from app.main import app
 from app.reader import llm, read
 from app.tms.fake import fake_client
@@ -92,7 +92,7 @@ def test_keys_and_phones_stay_out_of_logs(web, fake, caplog):
     caplog.set_level(logging.DEBUG)
     cid = web.post("/api/eval/conversations", json={"awb": fake.add(phone="9123456780"), "tms_api_key": "secret-tms-key"}).json()["conversation_id"]
     web.post(f"/api/eval/conversations/{cid}/messages", json={"text": "my number is 9988776655"})
-    ours = "\n".join(r.getMessage() for r in caplog.records if r.name.startswith(("app", "pakka")))
+    ours = "\n".join(r.getMessage() for r in caplog.records if r.name.startswith(("app", "dellresc")))
     assert not any(secret in ours for secret in ("secret-tms-key", "9123456780", "9988776655"))
 
 
@@ -146,3 +146,31 @@ def test_nonsense_dates_from_the_model_are_dropped(session, monkeypatch):
 def test_uptime_monitors_can_check_health(web):
     assert web.get("/healthz").json() == {"ok": True}
     assert web.head("/healthz").status_code == 200
+
+
+def test_people_can_register_sign_in_and_sign_out(web, monkeypatch):
+    monkeypatch.setattr(config, "CONSOLE_PASSWORD", "correct horse")
+    me = {"name": "Meena", "email": "Meena@Example.com", "password": "long enough"}
+    assert web.post("/api/console/register", json=me).status_code == 403
+    monkeypatch.setattr(config, "OPEN_SIGNUP", True)
+    assert web.post("/api/console/register", json=me | {"password": "short"}).status_code == 422
+    assert web.post("/api/console/register", json=me).json() == {"name": "Meena"}
+    assert web.get("/api/console/me").json()["name"] == "Meena"
+    assert web.post("/api/console/register", json=me).status_code == 409
+
+    web.post("/api/console/logout")
+    assert web.get("/api/console/overview").status_code == 401
+    for name, password in (("meena@example.com", "wrong one"), ("nobody@example.com", ""), ("meena@example.com", "correct horse")):
+        assert web.post("/api/console/login", json={"name": name, "password": password}).status_code == 401
+    assert web.post("/api/console/login", json={"name": "meena@example.com", "password": "long enough"}).status_code == 200
+
+    with db.session() as s:
+        assert "long enough" not in s.get(DeskUser, "meena@example.com").password
+
+
+def test_the_demo_desk_opens_only_when_allowed(web, monkeypatch):
+    monkeypatch.setattr(config, "CONSOLE_PASSWORD", "correct horse")
+    assert web.post("/api/console/demo").status_code == 403
+    monkeypatch.setattr(config, "OPEN_SIGNUP", True)
+    assert web.post("/api/console/demo").status_code == 200
+    assert web.get("/api/console/overview").status_code == 200

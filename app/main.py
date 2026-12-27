@@ -13,7 +13,7 @@ from .reader import llm
 from .worker import Worker
 
 logs.setup()
-log = logging.getLogger("pakka")
+log = logging.getLogger("dellresc")
 DIST = config.ROOT / "web" / "dist"
 
 
@@ -31,7 +31,7 @@ async def lifespan(_: FastAPI):
     worker.stopping.set()
 
 
-app = FastAPI(title="Pakka", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
+app = FastAPI(title="DellResc", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 app.include_router(hooks.router)
 app.include_router(chat.router)
 app.include_router(console.login)

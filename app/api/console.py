@@ -2,6 +2,7 @@ import hashlib
 import hmac
 import json
 import logging
+import os
 import random
 import re
 import threading
@@ -10,10 +11,11 @@ from datetime import timedelta
 from fastapi import APIRouter, Cookie, Depends, HTTPException, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
+from sqlalchemy.exc import IntegrityError
 
 from .. import clients, clock, config, db, insight, policy, worker
 from ..agent import Agent, shipment_from
-from ..db import BrandPolicy, Conversation, Job, LlmCall, Message, Shipment
+from ..db import BrandPolicy, Conversation, DeskUser, Job, LlmCall, Message, Shipment
 from ..ledger import Outcome
 from ..reader import words
 from ..reader.text import fold
@@ -42,24 +44,83 @@ router = APIRouter(prefix="/api/console", dependencies=[Depends(desk_user)])
 
 
 class Login(BaseModel):
+    name: str = Field(min_length=1, max_length=120)  # an account's email, or any name with the desk password
+    password: str = Field("", max_length=200)
+
+
+class Register(BaseModel):
     name: str = Field(min_length=1, max_length=30)
-    password: str = ""
+    email: str = Field(max_length=120, pattern=r"^\s*[^@\s]+@[^@\s]+\.[^@\s]+\s*$")
+    password: str = Field(min_length=8, max_length=200)
 
 
-@login.post("/login")
-def sign_in(body: Login, response: Response):
-    if config.CONSOLE_PASSWORD and not hmac.compare_digest(body.password.encode(), config.CONSOLE_PASSWORD.encode()):
-        raise HTTPException(401, "That password is not right")
-    name = body.name.strip().encode().hex()
+def _scrypt(password: str, salt: bytes) -> str:
+    return salt.hex() + "$" + hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1).hex()
+
+
+def _let_in(response: Response, name: str) -> dict:
+    name = name.strip()[:30]
+    if not name:
+        raise HTTPException(422, "Please enter your name")
+    coded = name.encode().hex()
     response.set_cookie(
         "desk",
-        f"{name}.{_token(name)}",
+        f"{coded}.{_token(coded)}",
         httponly=True,
         samesite="lax",
         secure=config.PUBLIC_URL.startswith("https"),
         max_age=7 * 86400,
     )
-    return {"name": body.name.strip()}
+    return {"name": name}
+
+
+def _open_only():
+    if not config.OPEN_SIGNUP:
+        raise HTTPException(403, "New accounts are switched off here")
+
+
+@login.get("/access")
+def access():
+    return {"open": config.OPEN_SIGNUP}
+
+
+@login.post("/register", dependencies=[Depends(_open_only)])
+def register(body: Register, response: Response):
+    email = body.email.strip().lower()
+    with db.session() as s:
+        s.add(DeskUser(email=email, name=body.name.strip(), password=_scrypt(body.password, os.urandom(16))))
+        try:
+            s.commit()
+        except IntegrityError:
+            raise HTTPException(409, "That email already has an account. Sign in instead.") from None
+    return _let_in(response, body.name)
+
+
+@login.post("/demo", dependencies=[Depends(_open_only)])
+def demo(response: Response):
+    return _let_in(response, "Demo guest")
+
+
+@login.post("/login")
+def sign_in(body: Login, response: Response):
+    if "@" in body.name:
+        with db.session() as s:
+            user = s.get(DeskUser, body.name.strip().lower())
+            stored, name = (user.password, user.name) if user else ("00$", "")
+        # Hash even when there is no such account, so the timing does not give it away.
+        given = _scrypt(body.password, bytes.fromhex(stored.split("$")[0]))
+        if not hmac.compare_digest(given, stored):
+            raise HTTPException(401, "That email and password do not match")
+        return _let_in(response, name)
+    if config.CONSOLE_PASSWORD and not hmac.compare_digest(body.password.encode(), config.CONSOLE_PASSWORD.encode()):
+        raise HTTPException(401, "That password is not right")
+    return _let_in(response, body.name)
+
+
+@login.post("/logout")
+def sign_out(response: Response):
+    response.delete_cookie("desk")
+    return {"ok": True}
 
 
 @router.get("/me")

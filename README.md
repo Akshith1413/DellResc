@@ -1,18 +1,18 @@
-# Pakka
+# DellResc
 
 A WhatsApp-style agent that rescues failed deliveries. It talks to the customer in English, Hinglish, Hindi or Tamil, works out a new slot, a corrected address or online payment, and writes the result to the courier's system (the TMS).
 
-*Pakka* (पक्का) means "confirmed for real". That is the rule the system is built on: **the agent never tells a customer something is settled until the TMS has it on record.** A confirmation message can only be created from a ledger receipt. There is no code path that writes one without it.
+The system is built on one rule: **the agent never tells a customer something is settled until the TMS has it on record.** A confirmation message can only be created from a ledger receipt. There is no code path that writes one without it.
 
 Built for the India AI Open, Round 2, FDE Build: "Dellivery NDR Rescue".
 
 **Live:** https://pakka-34dj.onrender.com (a free host: if it has been idle, the first visit takes about a minute).
 
-**Test login:** any name, password `pakka-demo-2026`. This is a shared demo login on the TMS sandbox; no real customers are behind it.
+**Test login:** none needed. Press **Try the live demo**, or create an account with any email. The desk runs on the TMS sandbox; no real customers are behind it.
 
 ## See it work
 
-1. Sign in, open **Lab** and start a conversation.
+1. Press **Try the live demo**. The Lab opens; start a conversation. The guide on the page follows these same steps.
 2. Type `kal shaam ko bhej do`. The reply asks you to confirm a day and slot, and the docket stub is *outlined*.
 3. Switch on **Lose the next TMS reply**, then answer `haan`.
 4. The stub turns *hatched*: the write was sent, but nothing came back. The customer has not been told anything yet.
@@ -62,6 +62,7 @@ On when `EVAL_HOOKS=1`.
 | New slot, address fix, online payment, return, STOP | Working, 11/11 on the live site against the real sandbox |
 | Write ledger: no double booking when the TMS fails | Working, with fault, crash and race tests |
 | Evaluation hooks | Working |
+| Accounts: register, sign in, one-click demo | Working. No email verification or password reset |
 | Operations desk: takeover, approval, explain, brand settings | Working |
 | Reminder, then handover to a person | Working while the host is awake |
 | Lab with fault switch, and replay | Working |

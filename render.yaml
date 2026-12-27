@@ -1,4 +1,5 @@
 # Render Blueprint: one container that serves the API and the web app, plus Postgres.
+# The service is still called "pakka", the first name of this project. Renaming it would create a second app.
 # Keep one instance. The TMS request limiter lives in memory.
 services:
   - type: web
@@ -20,6 +21,8 @@ services:
       - key: TMS_API_KEY
         sync: false
       - key: EVAL_HOOKS
+        value: "1"
+      - key: OPEN_SIGNUP  # anyone may register; this deployment only holds sandbox data
         value: "1"
 
 databases:

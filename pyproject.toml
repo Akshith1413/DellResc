@@ -1,5 +1,5 @@
 [project]
-name = "pakka"
+name = "dellresc"
 version = "0.1.0"
 description = "NDR rescue agent for Dellivery: nothing is promised until the TMS has it on record."
 requires-python = ">=3.13"

@@ -176,6 +176,14 @@ class OptOut(Base):
     at: Mapped[datetime] = mapped_column(default=clock.now)
 
 
+class DeskUser(Base):
+    __tablename__ = "desk_users"
+    email: Mapped[str] = mapped_column(String(120), primary_key=True)
+    name: Mapped[str] = mapped_column(String(30))
+    password: Mapped[str] = mapped_column(String(200))  # scrypt: salt and hash, never the password
+    created_at: Mapped[datetime] = mapped_column(default=clock.now)
+
+
 class BrandPolicy(Base):
     __tablename__ = "brand_policies"
     brand: Mapped[str] = mapped_column(String(80), primary_key=True)
