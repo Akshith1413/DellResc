@@ -66,4 +66,4 @@ The rescue rate behind this comes from the sample scripts, not from real behavio
 - The model, on real requests.
 - Hindi and Tamil wording, by a native reader.
 - Real customers, real WhatsApp, and more than one instance.
-- The Docker image: no Docker on the build machine. The app was started from a clean production install instead, and CI builds the image.
+- The Docker image in use. CI builds it, and the app was started from a clean production install, but the container itself has not been run.

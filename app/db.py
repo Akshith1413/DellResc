@@ -1,5 +1,6 @@
 import base64
 import hashlib
+import threading
 import uuid
 from contextlib import contextmanager
 from datetime import datetime
@@ -209,21 +210,26 @@ _engine = None
 _factory = None
 
 
+_connecting = threading.Lock()
+
+
 def connect(url: str | None = None):
     global _engine, _factory
     url = url or config.DATABASE_URL
     if not url:
         raise RuntimeError("DATABASE_URL is not set. For local work run: uv run python -m scripts.dev")
     _engine = create_engine(url, pool_size=15, max_overflow=25, pool_pre_ping=True)
-    _factory = sessionmaker(_engine, expire_on_commit=False)
     Base.metadata.create_all(_engine)
+    _factory = sessionmaker(_engine, expire_on_commit=False)  # last, because session() takes it as "ready"
     return _engine
 
 
 @contextmanager
 def session():
     if _factory is None:
-        connect()
+        with _connecting:  # several threads may arrive first, and only one may create the tables
+            if _factory is None:
+                connect()
     db = _factory()
     try:
         yield db
