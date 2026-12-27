@@ -42,7 +42,8 @@ POLL_TMS = flag("POLL_TMS", True)
 # 0 means "contact everyone". A small number keeps a demo readable.
 MAX_ACTIVE_CONVERSATIONS = int(os.getenv("MAX_ACTIVE_CONVERSATIONS", "40"))
 POLL_SECONDS = int(os.getenv("POLL_SECONDS", "300"))
-PUBLIC_URL = os.getenv("PUBLIC_URL", "").rstrip("/")
+# Render sets its own variable, so the sign-in checks cannot be left off there by accident.
+PUBLIC_URL = (os.getenv("PUBLIC_URL") or os.getenv("RENDER_EXTERNAL_URL", "")).rstrip("/")
 
 # The documented limit is 30. Staying just under it is cheaper than being told to wait.
 TMS_RATE_PER_MINUTE = int(os.getenv("TMS_RATE_PER_MINUTE", "28"))

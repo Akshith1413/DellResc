@@ -9,13 +9,16 @@ docker build -t pakka .
 docker run -p 8000:8000 --env-file .env pakka
 ```
 
+On Render, `render.yaml` sets this up: **New > Blueprint**, pick the repo, then enter `TMS_API_KEY` and `CONSOLE_PASSWORD`.
+A static host such as Vercel is not enough on its own, because it does not run the API.
+
 | Setting | Needed | Meaning |
 |---|---|---|
 | `DATABASE_URL` | Yes | Postgres |
 | `TMS_API_KEY` | Yes | The desk's TMS key |
 | `APP_SECRET` | In public | Encrypts TMS keys and signs sign-ins. **Changing it makes stored TMS keys unreadable** |
 | `CONSOLE_PASSWORD` | In public | Desk password |
-| `PUBLIC_URL` | In public | Turns on the two checks above and secure cookies |
+| `PUBLIC_URL` | In public | Turns on the two checks above and secure cookies. Not needed on Render, which supplies its own |
 | `EVAL_HOOKS` | For grading | `1` turns on the test hooks |
 | `ANTHROPIC_API_KEY` | No | Helps with unusual wording |
 | `MAX_ACTIVE_CONVERSATIONS` | No | Default 40. `0` contacts everyone |
