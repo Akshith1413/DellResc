@@ -38,7 +38,7 @@ app.include_router(console.login)
 app.include_router(console.router)
 
 
-@app.get("/healthz")
+@app.api_route("/healthz", methods=["GET", "HEAD"])  # uptime monitors send HEAD
 def health():
     with db.session() as s:
         s.execute(text("select 1"))

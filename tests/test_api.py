@@ -141,3 +141,8 @@ def test_a_failing_model_never_breaks_the_conversation(session, monkeypatch, mod
 def test_nonsense_dates_from_the_model_are_dropped(session, monkeypatch):
     r = ask(session, monkeypatch, FakeModel({"intents": ["reschedule"], "day": "soon", "slot": "midnight"}))
     assert r.day is None and r.slot is None
+
+
+def test_uptime_monitors_can_check_health(web):
+    assert web.get("/healthz").json() == {"ok": True}
+    assert web.head("/healthz").status_code == 200
