@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {"name": "pakka", "runtimeExecutable": "uv", "runtimeArgs": ["run", "python", "-m", "scripts.dev"], "port": 8000}
+  ]
+}

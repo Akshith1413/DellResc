@@ -1,0 +1,39 @@
+[project]
+name = "pakka"
+version = "0.1.0"
+description = "NDR rescue agent for Dellivery: nothing is promised until the TMS has it on record."
+requires-python = ">=3.13"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.32",
+  "httpx>=0.28",
+  "sqlalchemy>=2.0.36",
+  "psycopg[binary]>=3.2",
+  "cryptography>=44",
+  "anthropic",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-xdist", "hypothesis", "ruff", "pixeltable-pgserver"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E701", "E702"]
+
+[tool.ruff.lint.per-file-ignores]
+# Word lists and message templates read better on one line each.
+"app/reader/*" = ["E501"]
+"app/speech.py" = ["E501"]
+"evals/*_cases.py" = ["E501"]
+"tests/*" = ["E501", "B023"]
+"scripts/*" = ["E402", "E501"]
+
+[tool.uv]
+package = false

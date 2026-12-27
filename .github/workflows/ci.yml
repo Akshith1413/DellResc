@@ -1,0 +1,30 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run ruff check app evals tests scripts
+      - run: uv run pytest -n 4
+      - run: |
+          export DATABASE_URL=$(uv run python -m scripts.local_db)
+          uv run python -m evals.run samples
+          uv run python -m evals.run hard --flaky
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t pakka .
